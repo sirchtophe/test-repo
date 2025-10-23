@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hangman</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1 class="title">Hangman</h1>
+      <div class="spacer"></div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span id="stat-wins">0</span><label>Wins</label></div>
+        <div class="stat"><span id="stat-played">0</span><label>Played</label></div>
+        <div class="stat"><span id="stat-streak">0</span><label>Streak</label></div>
+      </div>
+      <button id="btn-new" class="btn primary" title="Start a new game">New game</button>
+    </header>
+
+    <main class="game">
+      <section class="stage" aria-label="Gallows">
+        <svg id="gallows" viewBox="0 0 200 220" role="img" aria-label="Hangman gallows">
+          <!-- Gallows -->
+          <g class="gallows-structure" stroke-linecap="round" stroke="#2a2a2a" stroke-width="6" fill="none">
+            <line x1="10" y1="210" x2="150" y2="210" />
+            <line x1="40" y1="210" x2="40" y2="20" />
+            <line x1="38" y1="20" x2="120" y2="20" />
+            <line x1="118" y1="20" x2="118" y2="45" />
+          </g>
+          <!-- Person parts (revealed as mistakes increase) -->
+          <g class="hangman" stroke-linecap="round" stroke="#e24a4a" stroke-width="6" fill="none">
+            <circle id="part-head" class="hangman-part hidden" cx="118" cy="65" r="18" />
+            <line id="part-body" class="hangman-part hidden" x1="118" y1="83" x2="118" y2="130" />
+            <line id="part-arm-left" class="hangman-part hidden" x1="118" y1="95" x2="95" y2="115" />
+            <line id="part-arm-right" class="hangman-part hidden" x1="118" y1="95" x2="141" y2="115" />
+            <line id="part-leg-left" class="hangman-part hidden" x1="118" y1="130" x2="100" y2="165" />
+            <line id="part-leg-right" class="hangman-part hidden" x1="118" y1="130" x2="136" y2="165" />
+          </g>
+        </svg>
+      </section>
+
+      <section class="board">
+        <div id="category" class="category" aria-live="polite"></div>
+        <div id="word" class="word" aria-live="polite" aria-atomic="true"></div>
+        <div class="wrong">
+          <label>Wrong:</label>
+          <div id="wrong-letters" class="wrong-letters" aria-live="polite"></div>
+        </div>
+
+        <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+
+        <div class="controls">
+          <button id="btn-hint" class="btn" title="Reveal a letter (costs a life)">Hint</button>
+          <button id="btn-shuffle" class="btn" title="New word">Next word</button>
+          <div class="difficulty">
+            <label for="select-difficulty">Difficulty</label>
+            <select id="select-difficulty" aria-label="Select difficulty">
+              <option value="easy">Easy</option>
+              <option value="normal" selected>Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <h2 id="modal-title"></h2>
+      <p id="modal-message"></p>
+      <div class="modal-actions">
+        <button id="btn-play-again" class="btn primary">Play again</button>
+        <button id="btn-reveal" class="btn">Reveal word</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

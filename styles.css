@@ -1,0 +1,92 @@
+/* Reset & variables */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+:root {
+  --bg: #0f1220;
+  --panel: #171a2b;
+  --panel-2: #1f2540;
+  --text: #e8ecf1;
+  --muted: #9aa3b2;
+  --accent: #6c8cff;
+  --accent-2: #9a6cff;
+  --danger: #e24a4a;
+  --success: #3ac27a;
+}
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 10% -10%, #1a2141 0, transparent 60%),
+              radial-gradient(1200px 800px at 110% 120%, #1b1f3a 0, transparent 60%),
+              var(--bg);
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px clamp(16px, 3vw, 28px);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.title { font-size: 28px; margin: 0; letter-spacing: 1px; }
+.spacer { flex: 1; }
+.stats { display: flex; gap: 12px; }
+.stat { display: grid; place-items: center; padding: 6px 10px; background: var(--panel); border-radius: 10px; min-width: 70px; }
+.stat span { font-weight: 700; font-size: 18px; }
+.stat label { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+.btn { appearance: none; border: none; border-radius: 10px; padding: 10px 14px; color: var(--text); background: var(--panel-2); cursor: pointer; transition: transform .05s ease, filter .2s ease, background .2s ease; }
+.btn:hover { filter: brightness(1.1); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.game {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.stage { background: var(--panel); border-radius: 16px; padding: 12px; display: grid; place-items: center; }
+#gallows { width: min(100%, 460px); height: auto; }
+.hangman-part.hidden { opacity: 0; }
+.hangman-part { opacity: 1; transition: opacity .25s ease; }
+
+.board { background: var(--panel); border-radius: 16px; padding: 18px; display: grid; gap: 14px; align-content: start; }
+.category { color: var(--muted); font-size: 14px; }
+.word { display: flex; flex-wrap: wrap; gap: 8px; font-size: clamp(20px, 3.8vw, 36px); letter-spacing: 4px; }
+.word .letter { border-bottom: 3px solid #2e3355; min-width: 20px; text-align: center; padding: 2px 4px; border-radius: 4px; }
+.word .letter.revealed { color: #ffffff; }
+.word .letter.space { border-bottom-color: transparent; min-width: 12px; }
+
+.wrong { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.wrong-letters { display: flex; gap: 6px; flex-wrap: wrap; }
+.wrong-letters .wrong-letter { color: var(--danger); background: #2b1a1a; border-radius: 8px; padding: 3px 8px; }
+
+.keyboard { display: grid; gap: 8px; }
+.kb-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+.kb-row.row-2 { grid-template-columns: repeat(9, 1fr); margin: 0 18px; }
+.kb-row.row-3 { grid-template-columns: repeat(7, 1fr); margin: 0 46px; }
+.key { background: #22263f; border-radius: 10px; padding: 10px 0; text-align: center; user-select: none; cursor: pointer; border: 1px solid #2f3560; }
+.key:hover { filter: brightness(1.1); }
+.key.used { opacity: 0.5; }
+.key.correct { background: #203328; border-color: #335a3f; color: #8fe0ae; }
+.key.wrong { background: #3a1f22; border-color: #6a2f36; color: #f29ea3; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+.difficulty { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.difficulty select { background: var(--panel-2); color: var(--text); border: 1px solid #2f3560; border-radius: 10px; padding: 8px 10px; }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: grid; place-items: center; padding: 16px; }
+.modal.hidden { display: none; }
+.modal-content { background: var(--panel); border: 1px solid #2b335f; max-width: 520px; width: 100%; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+
+@media (max-width: 900px) {
+  .game { grid-template-columns: 1fr; }
+}
